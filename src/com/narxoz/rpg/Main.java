@@ -16,31 +16,36 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== RPG Battle Engine Demo ===\n");
 
-        // TODO: Create heroes and enemies
         Warrior warrior = new Warrior("Arthas");
         Mage mage = new Mage("Jaina");
         Goblin goblin = new Goblin();
 
-        // TODO: Wrap with adapters
-        List<Combatant> heroes = new ArrayList<>();
-        heroes.add(new HeroCombatantAdapter(warrior));
-        heroes.add(new HeroCombatantAdapter(mage));
+        List<Combatant> teamA = new ArrayList<>();
+        teamA.add(new HeroCombatantAdapter(warrior));
+        teamA.add(new HeroCombatantAdapter(mage));
 
-        List<Combatant> enemies = new ArrayList<>();
-        enemies.add(new EnemyCombatantAdapter(goblin));
+        List<Combatant> teamB = new ArrayList<>();
+        teamB.add(new EnemyCombatantAdapter(goblin));
 
-        // TODO: Demonstrate Singleton behavior
-        BattleEngine engineA = BattleEngine.getInstance();
-        BattleEngine engineB = BattleEngine.getInstance();
-        System.out.println("Same instance? " + (engineA == engineB));
+        System.out.println("Team A combatants:");
+        for (Combatant c : teamA) System.out.println(" - " + c.getName() + " (atk=" + c.getAttackPower() + ")");
+        System.out.println("Team B combatants:");
+        for (Combatant c : teamB) System.out.println(" - " + c.getName() + " (atk=" + c.getAttackPower() + ")");
         System.out.println();
 
-        // TODO: Run battle and print summary
+        BattleEngine engineA = BattleEngine.getInstance();
+        BattleEngine engineB = BattleEngine.getInstance();
+        System.out.println("Singleton check: same instance? " + (engineA == engineB));
+        System.out.println();
+
+        engineA.reset();
         engineA.setRandomSeed(42L);
-        EncounterResult result = engineA.runEncounter(heroes, enemies);
+
+        EncounterResult result = engineA.runEncounter(teamA, teamB);
 
         System.out.println("Winner: " + result.getWinner());
         System.out.println("Rounds: " + result.getRounds());
+        System.out.println("\n--- Battle Log ---");
         for (String line : result.getBattleLog()) {
             System.out.println(line);
         }
